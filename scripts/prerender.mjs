@@ -96,7 +96,6 @@ try {
   <meta name="robots" content="noindex, follow" />
   <title>Page Not Found | Dandurgu Air Travel & Tours</title>
   <meta name="description" content="The page you requested could not be found." />
-  <link rel="canonical" href="${origin}/404.html" />
   <style>
     body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#f7f8fa;color:#172033;font-family:Inter,Arial,sans-serif}
     main{max-width:560px;text-align:center;background:#fff;padding:48px 32px;border-radius:18px;box-shadow:0 12px 48px rgba(15,23,42,.08)}
