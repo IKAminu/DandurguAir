@@ -3,6 +3,8 @@ import logo from "../public/images/logo/logo.png";
 
 type Page = "home" | "umrah" | "services" | "about" | "faq" | "contact" | "apply" | "success" | "privacy" | "terms" | "refund";
 
+const pathForPage: Record<Page, string> = { home: "/", umrah: "/umrah/", services: "/services/", about: "/about/", faq: "/faq/", contact: "/contact/", apply: "/apply/", success: "/success/", privacy: "/privacy/", terms: "/terms/", refund: "/refund-policy/" };
+
 interface FooterProps {
   navigate: (page: Page) => void;
 }
@@ -59,12 +61,13 @@ export default function Footer({ navigate }: FooterProps) {
             <ul className="space-y-3">
               {["Umrah", "Hajj", "Flights", "Tours & Travel"].map((s) => (
                 <li key={s}>
-                  <button
-                    onClick={() => go(s === "Umrah" ? "umrah" : "services")}
+                  <a
+                    href={pathForPage[s === "Umrah" ? "umrah" : "services"]}
+                    onClick={(event) => { event.preventDefault(); go(s === "Umrah" ? "umrah" : "services"); }}
                     className="text-white/70 hover:text-white text-[14px] transition-colors"
                   >
                     {s}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -78,9 +81,9 @@ export default function Footer({ navigate }: FooterProps) {
                 const pages: Page[] = ["about", "faq", "contact"];
                 return (
                   <li key={label}>
-                    <button onClick={() => go(pages[i])} className="text-white/70 hover:text-white text-[14px] transition-colors">
+                    <a href={pathForPage[pages[i]]} onClick={(event) => { event.preventDefault(); go(pages[i]); }} className="text-white/70 hover:text-white text-[14px] transition-colors">
                       {label}
-                    </button>
+                    </a>
                   </li>
                 );
               })}
@@ -105,9 +108,9 @@ export default function Footer({ navigate }: FooterProps) {
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <p className="text-white/40 text-[12.5px]">© {new Date().getFullYear()} Dandurgu Air Travel & Tours Ltd. All rights reserved.</p>
           <div className="flex gap-5 text-[12.5px]">
-            <button onClick={() => go("privacy")} className="text-white/40 hover:text-white/70 transition-colors">Privacy Policy</button>
-            <button onClick={() => go("terms")} className="text-white/40 hover:text-white/70 transition-colors">Terms & Conditions</button>
-            <button onClick={() => go("refund")} className="text-white/40 hover:text-white/70 transition-colors">Refund Policy</button>
+            <a href={pathForPage["privacy"]} onClick={(event) => { event.preventDefault(); go("privacy"); }} className="text-white/40 hover:text-white/70 transition-colors">Privacy Policy</a>
+            <a href={pathForPage["terms"]} onClick={(event) => { event.preventDefault(); go("terms"); }} className="text-white/40 hover:text-white/70 transition-colors">Terms & Conditions</a>
+            <a href={pathForPage["refund"]} onClick={(event) => { event.preventDefault(); go("refund"); }} className="text-white/40 hover:text-white/70 transition-colors">Refund Policy</a>
           </div>
         </div>
       </div>
