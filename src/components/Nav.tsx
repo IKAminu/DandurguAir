@@ -8,7 +8,7 @@ interface NavProps {
   navigate: (page: Page) => void;
 }
 
-const links: { label: string; page: Page }[] = [
+const pathForPage: Record<Page, string> = { home: "/", umrah: "/umrah/", services: "/services/", about: "/about/", faq: "/faq/", contact: "/contact/", apply: "/apply/", success: "/success/", privacy: "/privacy/", terms: "/terms/", refund: "/refund-policy/" };\n\nconst links: { label: string; page: Page }[] = [
   { label: "Home", page: "home" },
   { label: "Umrah", page: "umrah" },
   { label: "Services", page: "services" },
