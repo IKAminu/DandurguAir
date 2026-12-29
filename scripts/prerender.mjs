@@ -27,12 +27,12 @@ function setMeta(html, attribute, key, value) {
   const escaped = escapeAttribute(value);
   const expression = new RegExp(`<meta\\s+${attribute}=["']${key}["'][^>]*>`, "i");
   const tag = `<meta ${attribute}="${key}" content="${escaped}" />`;
-  return expression.test(html) ? html.replace(expression, tag) : html.replace("</head>", `  ${tag}\\n</head>`);
+  return expression.test(html) ? html.replace(expression, tag) : html.replace("</head>", `  ${tag}\n</head>`);
 }
 
 function pageHtml(template, route, markup) {
   let html = template.replace(/<title>[^<]*<\\/title>/i, `<title>${escapeAttribute(route.title)}</title>`);
-  html = html.replace(/<link\\s+rel=["']canonical["'][^>]*>/i, `<link rel="canonical" href="${origin}${route.path}" />`);
+  html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, `<link rel="canonical" href="${origin}${route.path}" />`);
   html = setMeta(html, "name", "description", route.description);
   html = setMeta(html, "name", "robots", route.noindex ? "noindex, follow" : "index, follow");
   html = setMeta(html, "property", "og:title", route.title);
@@ -51,8 +51,8 @@ function pageHtml(template, route, markup) {
     "isPartOf": { "@id": `${origin}/#website` },
     "about": { "@id": `${origin}/#organization` }
   };
-  html = html.replace("</head>", `<script type="application/ld+json">${JSON.stringify(pageSchema).replaceAll("<", "\\u003c")}</script>\\n</head>`);
-  return html.replace(/<div id="root">\\s*<\\/div>/, `<div id="root">${markup}</div>`);
+  html = html.replace("</head>", `<script type="application/ld+json">${JSON.stringify(pageSchema).replaceAll("<", "\\u003c")}</script>\n</head>`);
+  return html.replace(/<div id="root">\s*<\/div>/, `<div id="root">${markup}</div>`);
 }
 
 const vite = await createServer({
