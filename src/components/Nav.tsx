@@ -8,7 +8,9 @@ interface NavProps {
   navigate: (page: Page) => void;
 }
 
-const pathForPage: Record<Page, string> = { home: "/", umrah: "/umrah/", services: "/services/", about: "/about/", faq: "/faq/", contact: "/contact/", apply: "/apply/", success: "/success/", privacy: "/privacy/", terms: "/terms/", refund: "/refund-policy/" };\n\nconst links: { label: string; page: Page }[] = [
+const pathForPage: Record<Page, string> = { home: "/", umrah: "/umrah/", services: "/services/", about: "/about/", faq: "/faq/", contact: "/contact/", apply: "/apply/", success: "/success/", privacy: "/privacy/", terms: "/terms/", refund: "/refund-policy/" };
+
+const links: { label: string; page: Page }[] = [
   { label: "Home", page: "home" },
   { label: "Umrah", page: "umrah" },
   { label: "Services", page: "services" },
@@ -30,8 +32,9 @@ export default function Nav({ current, navigate }: NavProps) {
     <header className="sticky top-0 z-50 bg-white border-b border-[var(--color-border)]">
       <div className="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-16 md:h-18">
         {/* Logo */}
-        <button
-          onClick={() => go("home")}
+        <a
+          href="/"
+          onClick={(event) => { event.preventDefault(); go("home"); }}
           className="flex items-center gap-2.5 shrink-0"
         >
          <img
@@ -46,14 +49,15 @@ export default function Nav({ current, navigate }: NavProps) {
             Dandurgu<br />
             <span className="text-[11px] font-medium text-[var(--color-muted)] tracking-wide">AIR TRAVEL & TOURS</span>
           </span>
-        </button>
+        </a>
 
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-1">
           {links.map((l) => (
-            <button
+            <a
               key={l.page}
-              onClick={() => go(l.page)}
+              href={pathForPage[l.page]}
+              onClick={(event) => { event.preventDefault(); go(l.page); }}
               className={`px-3.5 py-2 rounded text-[13.5px] font-medium transition-colors ${
                 current === l.page
                   ? "text-[var(--color-brand-blue)] bg-blue-50"
@@ -61,7 +65,7 @@ export default function Nav({ current, navigate }: NavProps) {
               }`}
             >
               {l.label}
-            </button>
+            </a>
           ))}
         </nav>
 
@@ -117,17 +121,18 @@ export default function Nav({ current, navigate }: NavProps) {
       {open && (
         <div className="md:hidden bg-white border-t border-[var(--color-border)] px-5 py-4 space-y-1">
           {links.map((l) => (
-            <button
+            <a
               key={l.page}
-              onClick={() => go(l.page)}
-              className={`w-full text-left px-3 py-2.5 rounded text-[14px] font-medium ${
+              href={pathForPage[l.page]}
+              onClick={(event) => { event.preventDefault(); go(l.page); setOpen(false); }}
+              className={`block w-full text-left px-3 py-2.5 rounded text-[14px] font-medium ${
                 current === l.page
                   ? "text-[var(--color-brand-blue)] bg-blue-50"
                   : "text-[var(--color-dark)]"
               }`}
             >
               {l.label}
-            </button>
+            </a>
           ))}
           <div className="pt-3 border-t border-[var(--color-border)] mt-2">
             <button
