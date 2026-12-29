@@ -31,7 +31,7 @@ function setMeta(html, attribute, key, value) {
 }
 
 function pageHtml(template, route, markup) {
-  let html = template.replace(/<title>[^<]*<\\/title>/i, `<title>${escapeAttribute(route.title)}</title>`);
+  let html = template.replace(/<title>[^<]*<\/title>/i, `<title>${escapeAttribute(route.title)}</title>`);
   html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, `<link rel="canonical" href="${origin}${route.path}" />`);
   html = setMeta(html, "name", "description", route.description);
   html = setMeta(html, "name", "robots", route.noindex ? "noindex, follow" : "index, follow");
