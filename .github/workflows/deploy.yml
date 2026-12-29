@@ -39,14 +39,6 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - name: Prepare route entry points
-        run: |
-          for route in umrah services about faq contact apply privacy terms refund-policy; do
-            mkdir -p "./dist/$route"
-            cp ./dist/index.html "./dist/$route/index.html"
-          done
-          cp ./dist/index.html ./dist/404.html
-
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
