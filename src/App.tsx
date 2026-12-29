@@ -29,16 +29,16 @@ export type Page =
 const noLayout: Page[] = ["success"];
 const pathForPage: Record<Page, string> = {
   home: "/",
-  umrah: "/umrah",
-  services: "/services",
-  about: "/about",
-  faq: "/faq",
-  contact: "/contact",
-  apply: "/apply",
-  success: "/success",
-  privacy: "/privacy",
-  terms: "/terms",
-  refund: "/refund-policy",
+  umrah: "/umrah/",
+  services: "/services/",
+  about: "/about/",
+  faq: "/faq/",
+  contact: "/contact/",
+  apply: "/apply/",
+  success: "/success/",
+  privacy: "/privacy/",
+  terms: "/terms/",
+  refund: "/refund-policy/",
 };
 
 const pageForPath: Record<string, Page> = {
