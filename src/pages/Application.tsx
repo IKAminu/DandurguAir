@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Page =
   | "home"
@@ -167,7 +167,7 @@ export default function Application({ navigate }: ApplicationProps) {
   // after each step or sub-question change.
   const questionAreaRef = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     window.scrollTo({
       top: 0,
       behavior: "auto",
