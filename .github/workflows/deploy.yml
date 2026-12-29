@@ -1,6 +1,8 @@
 name: Deploy to GitHub Pages
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
@@ -30,7 +32,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
 
       - name: Install dependencies
@@ -39,23 +41,21 @@ jobs:
       - name: Build
         run: pnpm build
 
-      - name: Prepare route entry points
-        run: |
-          for route in umrah services about faq contact apply privacy terms refund-policy; do
-            mkdir -p "./dist/$route"
-            cp ./dist/index.html "./dist/$route/index.html"
-          done
-          cp ./dist/index.html ./dist/404.html
+      - name: Verify prerendered SEO output
+        run: pnpm verify:seo
 
       - name: Setup Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
