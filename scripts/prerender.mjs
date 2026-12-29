@@ -17,6 +17,9 @@ const routes = [
   { path: "/refund-policy/", page: "refund", title: "Refund, Cancellation & Amendment Policy | Dandurgu", description: "Read Dandurgu Air Travel & Tours' refund, cancellation and amendment policy for travel arrangements." },
   { path: "/apply/", page: "apply", title: "Start Your Travel Application | Dandurgu Air Travel & Tours", description: "Submit a travel enquiry to Dandurgu Air Travel & Tours." , noindex: true },
   { path: "/success/", page: "success", title: "Application Received | Dandurgu Air Travel & Tours", description: "Your Dandurgu travel application has been received.", noindex: true },
+  { path: "/form/", page: "apply", title: "Start Your Travel Application | Dandurgu Air Travel & Tours", description: "Submit a travel enquiry to Dandurgu Air Travel & Tours.", noindex: true, canonicalPath: "/apply/" },
+  { path: "/application/", page: "apply", title: "Start Your Travel Application | Dandurgu Air Travel & Tours", description: "Submit a travel enquiry to Dandurgu Air Travel & Tours.", noindex: true, canonicalPath: "/apply/" },
+  { path: "/home/", page: "home", title: "Dandurgu Air Travel & Tours | Hajj, Umrah & Travel Services", description: "Arrange Hajj, Umrah, flights and travel services in Nigeria with Dandurgu Air Travel & Tours, serving travellers since 2008.", noindex: true, canonicalPath: "/" },
 ];
 
 function escapeAttribute(value) {
@@ -32,20 +35,21 @@ function setMeta(html, attribute, key, value) {
 
 function pageHtml(template, route, markup) {
   let html = template.replace(/<title>[^<]*<\/title>/i, `<title>${escapeAttribute(route.title)}</title>`);
-  html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, `<link rel="canonical" href="${origin}${route.path}" />`);
+  const canonicalUrl = `${origin}${route.canonicalPath ?? route.path}`;
+  html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, `<link rel="canonical" href="${canonicalUrl}" />`);
   html = setMeta(html, "name", "description", route.description);
   html = setMeta(html, "name", "robots", route.noindex ? "noindex, follow" : "index, follow");
   html = setMeta(html, "property", "og:title", route.title);
   html = setMeta(html, "property", "og:description", route.description);
-  html = setMeta(html, "property", "og:url", `${origin}${route.path}`);
+  html = setMeta(html, "property", "og:url", canonicalUrl);
   html = setMeta(html, "name", "twitter:title", route.title);
   html = setMeta(html, "name", "twitter:description", route.description);
 
   const pageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "@id": `${origin}${route.path}#webpage`,
-    "url": `${origin}${route.path}`,
+    "@id": `${canonicalUrl}#webpage`,
+    "url": canonicalUrl,
     "name": route.title,
     "description": route.description,
     "isPartOf": { "@id": `${origin}/#website` },
