@@ -1,5 +1,5 @@
 import { useState } from "react";
-import logo from "../public/images/logo/logo.png";
+const logo = "/images/logo/logo.png";
 
 type Page = "home" | "umrah" | "services" | "about" | "faq" | "contact" | "apply" | "success" | "privacy" | "terms" | "refund";
 
