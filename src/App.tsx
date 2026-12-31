@@ -12,6 +12,7 @@ import Success from "./pages/Success";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Terms from "./pages/Terms";
 import RefundPolicy from "./pages/RefundPolicy";
+import News from "./pages/News";
 
 export type Page =
   | "home"
@@ -24,7 +25,8 @@ export type Page =
   | "success"
   | "privacy"
   | "terms"
-  | "refund";
+  | "refund"
+  | "news";
 
 const noLayout: Page[] = ["success"];
 const pathForPage: Record<Page, string> = {
@@ -39,6 +41,7 @@ const pathForPage: Record<Page, string> = {
   privacy: "/privacy/",
   terms: "/terms/",
   refund: "/refund-policy/",
+  news: "/news/",
 };
 
 const pageForPath: Record<string, Page> = {
@@ -56,6 +59,7 @@ const pageForPath: Record<string, Page> = {
   "/privacy": "privacy",
   "/terms": "terms",
   "/refund-policy": "refund",
+  "/news": "news",
 };
 
 function getPageFromLocation(): Page {
@@ -102,6 +106,7 @@ export default function App() {
         {page === "privacy" && <PrivacyPolicy navigate={navigate} />}
         {page === "terms" && <Terms navigate={navigate} />}
         {page === "refund" && <RefundPolicy navigate={navigate} />}
+        {page === "news" && <News navigate={navigate} />}
       </main>
       {showLayout && <Footer navigate={navigate} />}
     </div>
