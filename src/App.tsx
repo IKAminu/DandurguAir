@@ -120,7 +120,7 @@ export default function App() {
         {page === "privacy" && <PrivacyPolicy navigate={navigate} />}
         {page === "terms" && <Terms navigate={navigate} />}
         {page === "refund" && <RefundPolicy navigate={navigate} />}
-        {page === "news" && (() => { const p = currentPath.replace(/\\/+$/, "").toLowerCase(); const a = p === "/news/nanta-leadership-award" ? "award" : p === "/news/saudia-abuja-jeddah-kano-history" ? "saudia" : p === "/news/four-decades-aviation-dandurgu" ? "legacy" : null; return a ? <NewsArticle article={a} navigate={navigate} /> : <News navigate={navigate} navigateToArticle={navigateToArticle} />; })()}
+        {page === "news" && (() => { const p = currentPath.replace(/\/+$/, "").toLowerCase(); const a = p === "/news/nanta-leadership-award" ? "award" : p === "/news/saudia-abuja-jeddah-kano-history" ? "saudia" : p === "/news/four-decades-aviation-dandurgu" ? "legacy" : null; return a ? <NewsArticle article={a} navigate={navigate} /> : <News navigate={navigate} navigateToArticle={navigateToArticle} />; })()}
       </main>
       {showLayout && <Footer navigate={navigate} />}
     </div>
