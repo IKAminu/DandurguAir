@@ -8,6 +8,7 @@ const routes = [
   { path: "/umrah/", canonical: "/umrah/", indexable: true },
   { path: "/services/", canonical: "/services/", indexable: true },
   { path: "/about/", canonical: "/about/", indexable: true },
+  { path: "/news/", canonical: "/news/", indexable: true },
   { path: "/faq/", canonical: "/faq/", indexable: true },
   { path: "/contact/", canonical: "/contact/", indexable: true },
   { path: "/privacy/", canonical: "/privacy/", indexable: true },
@@ -46,5 +47,5 @@ const notFound = await readFile("dist/404.html", "utf8");
 assert.match(notFound, /name="robots" content="noindex, follow"/i);
 assert.match(notFound, /Page not found/i);
 assert.doesNotMatch(notFound, /rel="canonical"/i);
-assert.equal((sitemap.match(/<loc>/g) ?? []).length, 9, "Sitemap should contain only the nine indexable routes");
+assert.equal((sitemap.match(/<loc>/g) ?? []).length, 10, "Sitemap should contain only the ten indexable routes");
 console.log(`SEO prerender verification passed for ${routes.length} generated routes.`);
