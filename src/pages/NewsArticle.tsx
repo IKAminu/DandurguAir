@@ -14,7 +14,7 @@ const articles = {
     description: "Dandurgu Air Travel & Tours celebrates its founder, Alhaji Aliyu Aminu Dandurgu, following the presentation of the NANTA Leadership Award at the Northern Zones End-of-Year Dinner and Awards Night.",
     image: "/images/news/nanta-leadership-award-aliyu-aminu-dandurgu.jpeg",
     imageAlt: "Alhaji Aliyu Aminu Dandurgu with his NANTA Leadership Award",
-    caption: "Alhaji Aliyu Aminu Dandurgu with the NANTA Leadership Award.",
+    caption: "Alhaji Aliyu Aminu Dandurgu delivering his address at the NANTA event.",
     body: <>
       <p>Some recognitions mark a particular achievement. Others acknowledge years of showing up, contributing and helping sustain an industry. For Dandurgu Air Travel &amp; Tours Ltd, the recent presentation of the NANTA Leadership Award to its founder, Alhaji Aliyu Aminu Dandurgu, belongs to the latter.</p>
       <p>The award was presented at the Northern Zones End-of-Year Dinner and Awards Night of the National Association of Nigeria Travel Agencies (NANTA). Its inscription reads: <strong>“NANTA Leadership Award: Presented to Aliyu Aminu Dandurgu with sincere appreciation for long years of loyalty and dedicated service to NANTA.”</strong></p>
