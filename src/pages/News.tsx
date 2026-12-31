@@ -2,6 +2,7 @@ import type { Page } from "../App";
 
 interface NewsProps {
   navigate: (page: Page) => void;
+  navigateToArticle: (path: string) => void;
 }
 
 const stories = [
@@ -34,7 +35,7 @@ const stories = [
   },
 ];
 
-export default function News({ navigate }: NewsProps) {
+export default function News({ navigate, navigateToArticle }: NewsProps) {
   return (
     <div className="bg-white">
       <section className="relative overflow-hidden bg-[var(--color-brand-blue-deeper)] text-white">
@@ -55,10 +56,10 @@ export default function News({ navigate }: NewsProps) {
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {stories.map((story, index) => (
-            <article key={story.path} className="group flex flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-white transition-shadow hover:shadow-lg">
-              <a href={story.path} onClick={(event) => { event.preventDefault(); window.history.pushState({}, "", story.path); window.dispatchEvent(new PopStateEvent("popstate")); window.scrollTo(0, 0); }} className="block aspect-[16/10] overflow-hidden bg-[var(--color-off-white)]">
+            <a key={story.path} href={story.path} onClick={(event) => { event.preventDefault(); navigateToArticle(story.path); }} className="group flex flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-white transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-brand-orange)]">
+              <div className="block aspect-[16/10] overflow-hidden bg-[var(--color-off-white)]">
                 <img src={story.image} alt={story.imageAlt} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading={index === 0 ? "eager" : "lazy"} />
-              </a>
+              </div>
               <div className="flex flex-1 flex-col p-6">
                 <div className="mb-4 flex items-center justify-between gap-3 text-[10px] font-semibold uppercase tracking-[0.14em]">
                   <span className="text-[var(--color-brand-orange)]">{story.category}</span>
@@ -66,11 +67,11 @@ export default function News({ navigate }: NewsProps) {
                 </div>
                 <h3 className="text-xl font-bold leading-snug text-[var(--color-dark)]" style={{ fontFamily: "var(--font-display)" }}>{story.title}</h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--color-muted)]">{story.excerpt}</p>
-                <a href={story.path} onClick={(event) => { event.preventDefault(); window.history.pushState({}, "", story.path); window.dispatchEvent(new PopStateEvent("popstate")); window.scrollTo(0, 0); }} className="mt-6 inline-flex items-center gap-2 text-xs font-bold tracking-wider text-[var(--color-brand-blue)] hover:text-[var(--color-brand-orange)]">
+                <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold tracking-wider text-[var(--color-brand-blue)] group-hover:text-[var(--color-brand-orange)]">
                   READ ARTICLE <span aria-hidden="true">→</span>
-                </a>
+                </span>
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </section>
