@@ -1,20 +1,21 @@
 import { useState } from "react";
 const logo = "/images/logo/logo.png";
 
-type Page = "home" | "umrah" | "services" | "about" | "faq" | "contact" | "apply" | "success" | "privacy" | "terms" | "refund";
+type Page = "home" | "umrah" | "services" | "about" | "faq" | "contact" | "apply" | "success" | "privacy" | "terms" | "refund" | "news";
 
 interface NavProps {
   current: Page;
   navigate: (page: Page) => void;
 }
 
-const pathForPage: Record<Page, string> = { home: "/", umrah: "/umrah/", services: "/services/", about: "/about/", faq: "/faq/", contact: "/contact/", apply: "/apply/", success: "/success/", privacy: "/privacy/", terms: "/terms/", refund: "/refund-policy/" };
+const pathForPage: Record<Page, string> = { home: "/", umrah: "/umrah/", services: "/services/", about: "/about/", faq: "/faq/", contact: "/contact/", apply: "/apply/", success: "/success/", privacy: "/privacy/", terms: "/terms/", refund: "/refund-policy/", news: "/news/" };
 
 const links: { label: string; page: Page }[] = [
   { label: "Home", page: "home" },
   { label: "Umrah", page: "umrah" },
   { label: "Services", page: "services" },
   { label: "About", page: "about" },
+  { label: "News & Insights", page: "news" },
   { label: "FAQ", page: "faq" },
   { label: "Contact", page: "contact" },
 ];
