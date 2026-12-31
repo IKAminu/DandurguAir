@@ -10,6 +10,7 @@ const routes = [
   { path: "/umrah/", page: "umrah", title: "Umrah Packages from Nigeria | Dandurgu Air Travel & Tours", description: "Plan your Umrah journey from Nigeria with Dandurgu. Explore flight, hotel, visa documentation and transport arrangements." },
   { path: "/services/", page: "services", title: "Travel Services in Nigeria | Hajj, Umrah & Flights | Dandurgu", description: "Explore Dandurgu travel services, including Hajj and Umrah arrangements, domestic and international flights, tours and travel support." },
   { path: "/about/", page: "about", title: "About Dandurgu Air Travel & Tours | Established 2008", description: "Learn about Dandurgu Air Travel & Tours Ltd, a Nigerian travel company arranging Hajj, Umrah, flights and travel services since 2008." },
+  { path: "/news/", page: "news", title: "News & Travel Insights | Dandurgu Air Travel & Tours", description: "Read company news, travel updates and practical insights from Dandurgu Air Travel & Tours, a Nigerian travel company serving travellers since 2008." },
   { path: "/faq/", page: "faq", title: "Frequently Asked Questions | Dandurgu Air Travel & Tours", description: "Find answers about Dandurgu's Hajj, Umrah, flight booking, travel arrangements, applications and payment process." },
   { path: "/contact/", page: "contact", title: "Contact Dandurgu Air Travel & Tours | Kano, Nigeria", description: "Contact Dandurgu Air Travel & Tours in Kano, Nigeria, for Hajj, Umrah, flight bookings and travel arrangements." },
   { path: "/privacy/", page: "privacy", title: "Privacy Policy | Dandurgu Air Travel & Tours", description: "Read how Dandurgu Air Travel & Tours handles personal information submitted through its website and travel services." },
@@ -106,6 +107,11 @@ try {
 <body><main><h1>Page not found</h1><p>The page you're looking for may have moved or no longer exists.</p><a href="/">Return to Dandurgu</a></main></body>
 </html>`;
   await writeFile("dist/404.html", notFound);
+
+  const indexableRoutes = routes.filter((route) => !route.noindex && !route.canonicalPath);
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexableRoutes.map((route) => `  <url><loc>${origin}${route.path}</loc></url>`).join("\n")}\n</urlset>\n`;
+  await writeFile("dist/sitemap.xml", sitemap);
+  await writeFile("dist/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
 } finally {
   await vite.close();
   delete globalThis.window;
