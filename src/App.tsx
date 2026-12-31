@@ -13,6 +13,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Terms from "./pages/Terms";
 import RefundPolicy from "./pages/RefundPolicy";
 import News from "./pages/News";
+import NewsArticle from "./pages/NewsArticle";
 
 export type Page =
   | "home"
@@ -60,6 +61,9 @@ const pageForPath: Record<string, Page> = {
   "/terms": "terms",
   "/refund-policy": "refund",
   "/news": "news",
+  "/news/nanta-leadership-award": "news",
+  "/news/saudia-abuja-jeddah-kano-history": "news",
+  "/news/four-decades-aviation-dandurgu": "news",
 };
 
 function getPageFromLocation(): Page {
@@ -106,7 +110,7 @@ export default function App() {
         {page === "privacy" && <PrivacyPolicy navigate={navigate} />}
         {page === "terms" && <Terms navigate={navigate} />}
         {page === "refund" && <RefundPolicy navigate={navigate} />}
-        {page === "news" && <News navigate={navigate} />}
+        {page === "news" && (() => { const p = window.location.pathname.replace(/\\/+$/, "").toLowerCase(); const a = p === "/news/nanta-leadership-award" ? "award" : p === "/news/saudia-abuja-jeddah-kano-history" ? "saudia" : p === "/news/four-decades-aviation-dandurgu" ? "legacy" : null; return a ? <NewsArticle article={a} navigate={navigate} /> : <News navigate={navigate} />; })()}
       </main>
       {showLayout && <Footer navigate={navigate} />}
     </div>
