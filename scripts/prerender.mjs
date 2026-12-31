@@ -11,6 +11,9 @@ const routes = [
   { path: "/services/", page: "services", title: "Travel Services in Nigeria | Hajj, Umrah & Flights | Dandurgu", description: "Explore Dandurgu travel services, including Hajj and Umrah arrangements, domestic and international flights, tours and travel support." },
   { path: "/about/", page: "about", title: "About Dandurgu Air Travel & Tours | Established 2008", description: "Learn about Dandurgu Air Travel & Tours Ltd, a Nigerian travel company arranging Hajj, Umrah, flights and travel services since 2008." },
   { path: "/news/", page: "news", title: "News & Travel Insights | Dandurgu Air Travel & Tours", description: "Read company news, travel updates and practical insights from Dandurgu Air Travel & Tours, a Nigerian travel company serving travellers since 2008." },
+  { path: "/news/nanta-leadership-award/", page: "news", article: "award", title: "A Lifetime of Service Recognised: Alhaji Aliyu Aminu Dandurgu Receives NANTA Leadership Award | Dandurgu", description: "Dandurgu celebrates founder Alhaji Aliyu Aminu Dandurgu following the NANTA Leadership Award at the Northern Zones End-of-Year Dinner and Awards Night.", image: "/images/news/nanta-leadership-award-aliyu-aminu-dandurgu.jpeg" },
+  { path: "/news/saudia-abuja-jeddah-kano-history/", page: "news", article: "saudia", title: "From Kano to Abuja: The History Behind Saudia's New Nigeria–Jeddah Route | Dandurgu", description: "Saudia's planned Abuja–Jeddah service is the latest chapter in Nigeria's long aviation and pilgrimage connection with Saudi Arabia.", image: "https://images.unsplash.com/photo-1569154941061-e231b4725ef1?auto=format&fit=crop&w=1800&q=85" },
+  { path: "/news/four-decades-aviation-dandurgu/", page: "news", article: "legacy", title: "Four Decades in Aviation: The Experience and Principles Behind Dandurgu | Dandurgu", description: "The professional journey of Alhaji Aliyu Aminu Dandurgu, from Nigerian Airways and Kabo Air to the founding of Dandurgu in Kano in 2008.", image: "/images/news/nanta-leadership-award-aliyu-aminu-dandurgu.jpeg" },
   { path: "/faq/", page: "faq", title: "Frequently Asked Questions | Dandurgu Air Travel & Tours", description: "Find answers about Dandurgu's Hajj, Umrah, flight booking, travel arrangements, applications and payment process." },
   { path: "/contact/", page: "contact", title: "Contact Dandurgu Air Travel & Tours | Kano, Nigeria", description: "Contact Dandurgu Air Travel & Tours in Kano, Nigeria, for Hajj, Umrah, flight bookings and travel arrangements." },
   { path: "/privacy/", page: "privacy", title: "Privacy Policy | Dandurgu Air Travel & Tours", description: "Read how Dandurgu Air Travel & Tours handles personal information submitted through its website and travel services." },
@@ -43,10 +46,23 @@ function pageHtml(template, route, markup) {
   html = setMeta(html, "property", "og:title", route.title);
   html = setMeta(html, "property", "og:description", route.description);
   html = setMeta(html, "property", "og:url", canonicalUrl);
+  if (route.image) html = setMeta(html, "property", "og:image", route.image.startsWith("http") ? route.image : `${origin}${route.image}`);
   html = setMeta(html, "name", "twitter:title", route.title);
   html = setMeta(html, "name", "twitter:description", route.description);
 
-  const pageSchema = {
+  const pageSchema = route.article ? {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${canonicalUrl}#article`,
+    "mainEntityOfPage": { "@type": "WebPage", "@id": `${canonicalUrl}#webpage` },
+    "headline": route.title,
+    "description": route.description,
+    "image": route.image ? (route.image.startsWith("http") ? route.image : `${origin}${route.image}`) : undefined,
+    "publisher": { "@id": `${origin}/#organization` },
+    "author": { "@type": "Organization", "name": "Dandurgu Air Travel & Tours Ltd" },
+    "datePublished": "2026-12-31",
+    "dateModified": "2026-12-31"
+  } : {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": `${canonicalUrl}#webpage`,
