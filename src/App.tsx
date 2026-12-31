@@ -73,6 +73,7 @@ function getPageFromLocation(): Page {
 
 export default function App() {
   const [page, setPage] = useState<Page>(getPageFromLocation);
+  const [currentPath, setCurrentPath] = useState(() => window.location.pathname);
 
   const navigate = (nextPage: Page) => {
     const nextPath = pathForPage[nextPage];
@@ -80,12 +81,21 @@ export default function App() {
       window.history.pushState({ page: nextPage }, "", nextPath);
     }
     setPage(nextPage);
+    setCurrentPath(nextPath);
+    window.scrollTo(0, 0);
+  };
+
+  const navigateToArticle = (path: string) => {
+    window.history.pushState({ page: "news", path }, "", path);
+    setPage("news");
+    setCurrentPath(path);
     window.scrollTo(0, 0);
   };
 
   useEffect(() => {
     const handlePopState = () => {
       setPage(getPageFromLocation());
+      setCurrentPath(window.location.pathname);
       window.scrollTo(0, 0);
     };
 
@@ -110,7 +120,7 @@ export default function App() {
         {page === "privacy" && <PrivacyPolicy navigate={navigate} />}
         {page === "terms" && <Terms navigate={navigate} />}
         {page === "refund" && <RefundPolicy navigate={navigate} />}
-        {page === "news" && (() => { const p = window.location.pathname.replace(/\/+$/, "").toLowerCase(); const a = p === "/news/nanta-leadership-award" ? "award" : p === "/news/saudia-abuja-jeddah-kano-history" ? "saudia" : p === "/news/four-decades-aviation-dandurgu" ? "legacy" : null; return a ? <NewsArticle article={a} navigate={navigate} /> : <News navigate={navigate} />; })()}
+        {page === "news" && (() => { const p = currentPath.replace(/\\/+$/, "").toLowerCase(); const a = p === "/news/nanta-leadership-award" ? "award" : p === "/news/saudia-abuja-jeddah-kano-history" ? "saudia" : p === "/news/four-decades-aviation-dandurgu" ? "legacy" : null; return a ? <NewsArticle article={a} navigate={navigate} /> : <News navigate={navigate} navigateToArticle={navigateToArticle} />; })()}
       </main>
       {showLayout && <Footer navigate={navigate} />}
     </div>
